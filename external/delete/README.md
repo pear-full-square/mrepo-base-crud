@@ -20,7 +20,9 @@ What it added, in words:
 Deleted at main/notes: a tombstone added, notes/*[@offset=1796202977584].
 ```
 
+A URI that selects no topic's records: nothing added, said, as
+`create`'s.
+
 ## Errors
 
-None of its own (happy path): a URI whose position has no record
-variant, no topic, fails the request, as `create`'s.
+None of its own (happy path): what fails, fails the request.

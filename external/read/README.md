@@ -29,13 +29,13 @@ notes/*[@offset=1796202977583]: a haiccing/test-notes/note
   by its record's `valueType`.
 - A tombstone: `none, deleted`; nothing attached.
 - A file that is no record: its content, in the line. A value inside a
-  document: it, in the line. A node or a folder: its kind, its variant
-  where it has one.
+  document: it, in the line. A folder or a node, resolved (the topic's
+  own position, `notes`, among them: its folder): no record to read,
+  its kind and its variant where it has one said.
 - Nothing there: `Nothing at <URI>.`
 
 ## Errors
 
 None of its own (happy path): what the query refuses fails the request
-(`mrepo-base-xpath`, `query`), a topic's own position read logically
-among them (`crud/read notes`: `not a topic's records`; its records
-are `notes/*`).
+(`mrepo-base-xpath`, `query`). A query that selects nothing is no
+error: `Nothing at <URI>.`

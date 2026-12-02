@@ -17,7 +17,7 @@ its topic `/main/notes`, is put where the topic stores it
 
 ## Arguments
 
-1. The value, JSON text; none: `{}`.
+1. The value, JSON text.
 
 ## Returns
 
@@ -28,10 +28,11 @@ address and by its type:
 Added to main/notes: notes/*[@offset=1796202977583], a haiccing/test-notes/note.
 ```
 
+A URI that selects no topic's records (no record variant there):
+nothing added, said: `No topic at main/x: nothing added.`
+
 ## Errors
 
 None of its own (happy path): what fails, fails the request, its
-message the error's. A value that is not JSON; one that does not read
-as the topic's type (`mycelium-avro`, `resolved`: each place said); a
-URI whose position has no record variant, no topic (its message not
-saying so).
+message the error's (a value that is not JSON, JSON's; one that does
+not resolve to the topic's type, AVRO's).

@@ -4,4 +4,4 @@
 export { create } from './external/create/index.js'
 export { read } from './external/read/index.js'
 export { remove } from './external/delete/index.js'
-export { topicAt, added, addressOf } from './internal/topic/index.js'
+export { topicAt, added, addressOf, wordsOf } from './internal/topic/index.js'

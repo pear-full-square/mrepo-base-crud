@@ -1,7 +1,7 @@
 // read: crud/read <URI>, what the URI selects, a record's data attached
 // (README.md beside it).
 import { modeOf } from 'mrepo-base-request'
-import { segmented, joined } from 'mycelium-uri'
+import { wordsOf } from '../../internal/topic/index.js'
 
 // A data change record: its value's type in its headers.
 const isRecord = c => Boolean(c) && typeof c === 'object' && typeof c.headers?.valueType === 'string' && 'value' in c
@@ -21,9 +21,10 @@ export async function read (exec, { uri, flags = {} }) {
       lines.push(`${ref.at}: a ${c.headers.valueType}`)
       attachments.push({ name: ref.at, type: c.headers.valueType, value: c.value })
     } else if (ref.kind === 'value') lines.push(`${ref.at}: ${JSON.stringify(ref.value)}`)
-    else lines.push(`${ref.at}: a ${ref.kind}${ref.variant ? `, ${ref.variant}` : ''}`)
+    // a folder or a node resolved: nothing to read there, no record
+    else lines.push(`${ref.at}: no record to read (a ${ref.kind}${ref.variant ? `, ${ref.variant}` : ''})`)
   }
-  const whole = joined(segmented(uri))
+  const whole = wordsOf(uri)
   const message = found.length ? [`${found.length} at ${whole}:`, ...lines].join('\n') : `Nothing at ${whole}.`
   return attachments.length ? { message, attachments } : message
 }

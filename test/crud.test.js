@@ -43,6 +43,8 @@ test('create: a data change record added to the topic, where it is stored; the i
   t.alike(JSON.parse(JSON.stringify(a.attachments)), [{ name: `notes/*[@offset=${rec.offset}]`, type: NOTE, value: { text: 'buy milk', state: 'new' } }], 'its value attached, as stored')
   await create(exec, { uri: out('notes'), args: ['{"text":"buy milk","state":"done"}'] })
   t.is(records(files).length, 2, 'a repeat adds another: no update')
+  t.is(await create(exec, { uri: out('elsewhere'), args: ['{"text":"x"}'] }), 'No topic at main/elsewhere: nothing added.', 'a URI that selects no topic: nothing added, said')
+  t.is(records(files).length, 2, 'nothing written there')
 })
 
 test('read: what the URI selects, logically, the latest first; each record\'s data attached by its type; at an offset, from one on; as stored with --flags physical', async (t) => {
@@ -61,6 +63,7 @@ test('read: what the URI selects, logically, the latest first; each record\'s da
   const stored = await read(exec, { uri: out('notes/*'), flags: { physical: true } })
   t.alike(stored.attachments.map(a => a.name), [...offsets].reverse().map(o => `notes/${String(o).padStart(13, '0')}.json`), 'as stored: each file under its offset, in the tree\'s order')
   t.is(await read(exec, { uri: out('nothing/*') }), 'Nothing at main/nothing/*.', 'nothing there: said')
+  t.is(await read(exec, { uri: out('notes') }), `1 at main/notes:\nnotes: no record to read (a node, ${NOTE}/record)`, 'the topic\'s own position: its folder resolved, no record to read')
 })
 
 test('delete: a tombstone added; read back, said as none, nothing attached; the topic and its history stay', async (t) => {
