@@ -27,3 +27,11 @@ address and by its type:
 ```
 Added to main/notes: notes/*[@offset=1796202977583], a haiccing/test-notes/note.
 ```
+
+## Errors
+
+None of its own (happy path): what fails, fails the request, its
+message the error's. A value that is not JSON; one that does not read
+as the topic's type (`mycelium-avro`, `resolved`: each place said); a
+URI whose position has no record variant, no topic (its message not
+saying so).

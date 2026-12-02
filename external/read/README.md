@@ -32,3 +32,10 @@ notes/*[@offset=1796202977583]: a haiccing/test-notes/note
   document: it, in the line. A node or a folder: its kind, its variant
   where it has one.
 - Nothing there: `Nothing at <URI>.`
+
+## Errors
+
+None of its own (happy path): what the query refuses fails the request
+(`mrepo-base-xpath`, `query`), a topic's own position read logically
+among them (`crud/read notes`: `not a topic's records`; its records
+are `notes/*`).
